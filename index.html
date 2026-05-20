@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Office Tips & Tricks Hub 2026</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:#020617;color:#fff;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#0f172a}::-webkit-scrollbar-thumb{background:#22c55e;border-radius:3px}
+:root{--g1:#22c55e;--g2:#eab308;--g3:#16a34a}
+
+/* ===== HEADER ===== */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;background:linear-gradient(135deg,#0f172a,#022c22,#0f172a);border-bottom:1px solid rgba(34,197,94,.12);transition:.3s;height:60px}
+.hdr.scrolled{background:rgba(2,6,23,.98);backdrop-filter:blur(16px);box-shadow:0 4px 30px rgba(0,0,0,.4)}
+.hdr-top{height:3px;background:linear-gradient(90deg,#22c55e,#eab308,#a3e635,#10b981);background-size:200% 200%;animation:gShift 3s ease infinite;position:absolute;top:0;left:0;right:0}
+@keyframes gShift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.hdr-in{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;align-items:center;height:57px;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.logo-i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#22c55e,#eab308,#a3e635);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 12px rgba(34,197,94,.25)}
+.logo-t h1{font-size:15px;background:linear-gradient(135deg,#fff,#bbf7d0,#fef08a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.2}
+.logo-t p{font-size:9px;color:#64748b}
+.srch{flex:1;max-width:380px;position:relative;margin:0 4px}
+.srch input{width:100%;padding:8px 10px 8px 30px;background:rgba(255,255,255,.05);border:1px solid rgba(34,197,94,.15);border-radius:10px;color:#fff;font-size:12px;outline:0;transition:.3s}
+.srch input:focus{border-color:#22c55e;background:rgba(255,255,255,.08)}
+.srch .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#64748b;font-size:12px}
+.srch .cl{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:#64748b;cursor:pointer;display:none;font-size:14px;padding:2px}
+.srch .cl.sh{display:block}
+
+/* ===== FIXED BUTTONS ===== */
+.lang-b{position:fixed;bottom:16px;left:16px;z-index:100;padding:8px 16px;background:linear-gradient(135deg,#22c55e,#eab308);border:none;border-radius:10px;color:#fff;font-weight:600;font-size:12px;cursor:pointer;box-shadow:0 4px 16px rgba(34,197,94,.3);transition:.3s}
+.lang-b:hover{transform:scale(1.05)}
+.admin-b{position:fixed;bottom:16px;left:145px;z-index:100;padding:8px 14px;background:#1e293b;border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#94a3b8;font-size:12px;cursor:pointer;transition:.3s}
+.admin-b:hover{background:#334155;color:#fff}
+.scrl-t{position:fixed;bottom:16px;right:16px;z-index:100;width:40px;height:40px;background:linear-gradient(135deg,#22c55e,#eab308);border:none;border-radius:50%;color:#fff;cursor:pointer;font-size:18px;display:none;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(34,197,94,.3);transition:.3s}
+.scrl-t.sh{display:flex}.scrl-t:hover{transform:scale(1.1)}
+
+/* ===== HERO ===== */
+.hero{position:relative;overflow:hidden;padding-top:60px}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0f172a,#022c22,#0f172a)}
+.hero-bg .o{position:absolute;border-radius:50%;filter:blur(80px);animation:fl 8s ease-in-out infinite}
+.hero-bg .o1{top:40px;left:8%;width:280px;height:280px;background:rgba(34,197,94,.12)}
+.hero-bg .o2{bottom:30px;right:8%;width:350px;height:350px;background:rgba(234,179,8,.08);animation-delay:4s}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.hc{position:relative;max-width:1200px;margin:0 auto;padding:40px 16px 50px;text-align:center}
+.h-bdg{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);border-radius:50px;font-size:12px;color:#86efac;margin-bottom:16px}
+.h-bdg .sp{color:#eab308;animation:spS 8s linear infinite}@keyframes spS{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.hc h1{font-size:clamp(28px,6vw,56px);font-weight:900;line-height:1.15;margin-bottom:12px}
+.hc h1 .l1{background:linear-gradient(135deg,#fff,#f0fdf4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hc h1 .l2{background:linear-gradient(135deg,#22c55e,#eab308,#a3e635);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hc p{font-size:clamp(13px,1.8vw,17px);color:#94a3b8;max-width:560px;margin:0 auto 20px;line-height:1.5}
+.hc p .u{color:#64748b;font-size:13px;display:block;margin-top:4px}
+.lvls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}
+.lvl{padding:6px 14px;border-radius:10px;font-size:11px;display:flex;align-items:center;gap:6px}
+.lvl.l1{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2)}
+.lvl.l2{background:rgba(234,179,8,.1);border:1px solid rgba(234,179,8,.2)}
+.lvl.l3{background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.2)}
+.lvl .t{font-weight:700}.lvl.l1 .t{color:#22c55e}.lvl.l2 .t{color:#eab308}.lvl.l3 .t{color:#f97316}
+.lvl .s{font-size:9px;color:#64748b}
+.hst{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 32px;margin:12px 0}
+.hst .n{font-size:24px;font-weight:800;background:linear-gradient(135deg,#22c55e,#eab308);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hst .l{font-size:9px;color:#64748b;text-transform:uppercase}
+.hct{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.hct a{padding:10px 24px;border-radius:10px;font-weight:600;font-size:13px;text-decoration:none;transition:.3s;display:inline-flex;align-items:center;gap:6px}
+.hct a:hover{transform:scale(1.04)}
+.hct .p{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;box-shadow:0 4px 16px rgba(34,197,94,.25)}
+.hct .s{background:linear-gradient(135deg,#eab308,#ea580c);color:#fff;box-shadow:0 4px 16px rgba(234,179,8,.25)}
+.wv{position:absolute;bottom:0;left:0;right:0;height:30px}
+.wv svg{width:100%;height:100%}
+
+/* ===== CAT NAV ===== */
+.cn{position:sticky;top:60px;z-index:90;background:rgba(2,6,23,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.04)}
+.cn-in{max-width:1200px;margin:0 auto;padding:6px 16px}
+.ct{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.ct::-webkit-scrollbar{display:none}
+.cb{padding:6px 12px;border-radius:8px;font-size:11px;font-weight:500;border:none;cursor:pointer;white-space:nowrap;transition:.3s;background:rgba(255,255,255,.04);color:#94a3b8;display:flex;align-items:center;gap:4px}
+.cb:hover{background:rgba(255,255,255,.08);color:#fff}
+.cb.on{background:linear-gradient(135deg,#22c55e,#eab308);color:#fff;box-shadow:0 4px 12px rgba(34,197,94,.15)}
+.cb .ct2{font-size:8px;padding:1px 5px;border-radius:20px;background:rgba(255,255,255,.12)}
+.lt{display:flex;gap:4px;overflow-x:auto;padding-top:6px;border-top:1px solid rgba(255,255,255,.05);scrollbar-width:none}
+.lt::-webkit-scrollbar{display:none}
+.lb{padding:5px 10px;border-radius:6px;font-size:10px;font-weight:500;border:none;cursor:pointer;white-space:nowrap;transition:.3s;background:rgba(255,255,255,.04);color:#64748b}
+.lb.on{color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.lb.on.l1{background:linear-gradient(135deg,#22c55e,#059669)}
+.lb.on.l2{background:linear-gradient(135deg,#eab308,#d97706)}
+.lb.on.l3{background:linear-gradient(135deg,#f97316,#dc2626)}
+
+/* ===== STATS ===== */
+.st{max-width:1200px;margin:0 auto;padding:12px 16px}
+.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:6px}
+.sc{padding:10px 6px;border-radius:10px;text-align:center;transition:.3s;cursor:pointer;background:linear-gradient(135deg,rgba(34,197,94,.04),transparent);border:1px solid rgba(34,197,94,.08)}
+.sc:hover{transform:scale(1.05)}
+.sc .i{font-size:18px;margin-bottom:2px}
+.sc .v{font-size:16px;font-weight:700;background:linear-gradient(135deg,#22c55e,#eab308);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sc .l{font-size:8px;color:#64748b;text-transform:uppercase;letter-spacing:.3px}
+
+/* ===== UPDATES ===== */
+.up{max-width:1200px;margin:0 auto;padding:12px 16px}
+.ub{background:rgba(15,23,42,.6);border:1px solid rgba(34,197,94,.08);border-radius:14px;overflow:hidden}
+.uh{padding:12px 16px;border-bottom:1px solid rgba(34,197,94,.08);display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(34,197,94,.04),rgba(234,179,8,.04))}
+.uh .i{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#22c55e,#eab308);display:flex;align-items:center;justify-content:center;font-size:16px}
+.uh h2{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.uh .sb{font-size:10px;color:#64748b}
+.ul{max-height:260px;overflow-y:auto}
+.ui{padding:10px 16px;border-left:3px solid #22c55e;display:flex;align-items:flex-start;gap:10px;cursor:pointer;transition:.3s}
+.ui:hover{background:rgba(255,255,255,.02)}
+.ui .ci{font-size:14px;margin-top:1px}
+.ui .t{font-size:12px;color:#cbd5e1;flex:1}
+.ui .d{font-size:10px;color:#475569;margin-top:2px}
+.ui .ar{color:#475569;font-size:12px;transition:.3s}
+.ui:hover .ar{color:#22c55e;transform:translateX(3px)}
+.ut{background:linear-gradient(90deg,#059669,#ca8a04);padding:6px 12px;overflow:hidden}
+.tk{display:flex;gap:16px;white-space:nowrap;animation:mq 25s linear infinite;font-size:10px;color:#fff}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tk .sp{color:rgba(255,255,255,.3)}
+
+/* ===== TIPS GRID ===== */
+.ts{max-width:1200px;margin:0 auto;padding:20px 16px}
+.sh{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:16px}
+.sh h2{font-size:clamp(18px,2.5vw,24px);font-weight:700}
+.sh p{font-size:12px;color:#64748b;margin-top:2px}
+.co{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.fg{display:flex;background:rgba(255,255,255,.04);border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.04)}
+.fb{padding:5px 10px;font-size:10px;font-weight:500;border:none;cursor:pointer;transition:.3s;background:transparent;color:#64748b}
+.fb.on{background:linear-gradient(135deg,#22c55e,#eab308);color:#fff}
+.so{display:flex;align-items:center;gap:4px;padding:5px 10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.04);border-radius:8px;color:#94a3b8;font-size:10px;cursor:pointer;transition:.3s;position:relative}
+.so:hover{background:rgba(255,255,255,.08)}
+.vt{display:flex;background:rgba(255,255,255,.04);border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.04)}
+.vb{padding:5px 8px;border:none;cursor:pointer;background:transparent;color:#64748b;font-size:12px;transition:.3s}
+.vb.on{background:linear-gradient(135deg,#22c55e,#eab308);color:#fff}
+
+/* ===== SORT DROPDOWN ===== */
+.sdd{position:absolute;top:100%;right:0;margin-top:6px;width:160px;background:#1e293b;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:4px;z-index:50;display:none;box-shadow:0 16px 48px rgba(0,0,0,.5)}
+.sdd.sh{display:block}
+.so2{display:block;width:100%;text-align:left;padding:6px 10px;border:none;background:transparent;color:#94a3b8;font-size:10px;border-radius:6px;cursor:pointer;transition:.3s}
+.so2.on{background:rgba(34,197,94,.12);color:#22c55e}
+
+/* ===== LEVEL BANNER ===== */
+.lbanner{margin-bottom:14px;padding:10px 14px;border-radius:10px;display:flex;align-items:center;gap:10px}
+.lbanner.l1{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.15)}
+.lbanner.l2{background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.15)}
+.lbanner.l3{background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.15)}
+.lbanner .e{font-size:24px}
+.lbanner .n{font-size:13px;font-weight:700}
+.lbanner.l1 .n{color:#22c55e}.lbanner.l2 .n{color:#eab308}.lbanner.l3 .n{color:#f97316}
+.lbanner .d{font-size:11px;color:#64748b}
+.lbanner .cnt{font-size:14px;font-weight:700;margin-left:auto}
+.lbanner.l1 .cnt{color:#22c55e}.lbanner.l2 .cnt{color:#eab308}.lbanner.l3 .cnt{color:#f97316}
+
+/* ===== TIP CARD ===== */
+.tg{display:grid;gap:14px}
+.tg.gr{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.tc{background:rgba(30,41,59,.4);border:1px solid rgba(255,255,255,.04);border-radius:14px;overflow:hidden;transition:.4s;cursor:pointer}
+.tc:hover{transform:translateY(-3px);border-color:rgba(34,197,94,.12);box-shadow:0 16px 32px rgba(0,0,0,.3)}
+.tt{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0f172a}
+.tt img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.tc:hover .tt img{transform:scale(1.08)}
+.tt .ol{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8),transparent 50%)}
+.tt .pb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.tt .pb .c{width:48px;height:48px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.3s;color:#fff;font-size:20px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.tc:hover .pb .c{transform:scale(1.1);background:rgba(255,255,255,.3)}
+.tt .bd{position:absolute;top:8px;left:8px;display:flex;gap:4px;flex-wrap:wrap}
+.tt .bd .b{padding:3px 8px;border-radius:5px;font-size:8px;font-weight:700;color:#fff}
+.b-l{background:#22c55e}.b-l.l2{background:#eab308}.b-l.l3{background:#f97316}
+.b-s{background:#ef4444;display:flex;align-items:center;gap:2px}
+.b-n{background:#10b981;animation:ps 1.5s infinite}
+.b-t{background:#f59e0b}
+@keyframes ps{0%,100%{opacity:1}50%{opacity:.6}}
+.tt .vb2{position:absolute;top:8px;right:8px;display:flex;gap:3px}
+.tt .vw{position:absolute;bottom:8px;right:8px;padding:3px 6px;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);border-radius:5px;font-size:9px;color:#fff}
+.tt .cb2{position:absolute;bottom:8px;left:8px;padding:3px 8px;border-radius:5px;font-size:9px;font-weight:500;border:1px solid}
+.tb{padding:12px}
+.tb .ln{font-size:9px;font-weight:600;padding:2px 6px;border-radius:4px;display:inline-block;margin-bottom:4px}
+.tb .ln.l1{background:rgba(34,197,94,.1);color:#22c55e}
+.tb .ln.l2{background:rgba(234,179,8,.1);color:#eab308}
+.tb .ln.l3{background:rgba(249,115,22,.1);color:#f97316}
+.tb h3{font-size:13px;font-weight:600;line-height:1.4;margin-bottom:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tc:hover .tb h3{color:#7dd3fc}
+.tb .dc{font-size:11px;color:#64748b;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:6px}
+.tb .tg2{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px}
+.tb .tg2 span{padding:1px 6px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.04);border-radius:3px;font-size:8px;color:#475569}
+.tb .dt{font-size:10px;color:#475569;margin-bottom:6px}
+.ta{display:flex;gap:4px;padding-top:8px;border-top:1px solid rgba(255,255,255,.04)}
+.ta .b2{padding:6px 10px;border-radius:7px;font-size:10px;font-weight:500;border:none;cursor:pointer;transition:.3s;text-decoration:none;display:flex;align-items:center;gap:4px}
+.ta .bw{flex:1;color:#fff;background:linear-gradient(135deg,#2563eb,#1d4ed8)}
+.ta .bp{color:#fff;background:linear-gradient(135deg,#ec4899,#9333ea)}
+.ta .bi{padding:6px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.04);color:#94a3b8;font-size:12px}
+.ta .bi:hover{background:rgba(255,255,255,.08);color:#fff}
+.ta .bd2{color:#fff;background:linear-gradient(135deg,#10b981,#059669)}
+
+/* ===== VIDEO MODAL ===== */
+.mo{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.95);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
+.mo.sh{display:flex}
+.mc2{position:absolute;top:12px;right:16px;background:none;border:none;color:#fff;font-size:28px;cursor:pointer;z-index:10;transition:.3s}
+.mc2:hover{transform:rotate(90deg)}
+.mco{width:100%;max-width:850px;animation:su .4s ease-out}
+@keyframes su{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.mv{position:relative;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 16px 48px rgba(0,0,0,.5)}
+.mv.land{aspect-ratio:16/9}
+.mv.prt{max-width:320px;margin:0 auto;aspect-ratio:9/16}
+.mv iframe{width:100%;height:100%;border:none}
+.ma{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;justify-content:center}
+.ma a,.ma button{padding:8px 16px;border-radius:9px;font-size:11px;font-weight:600;border:none;cursor:pointer;text-decoration:none;transition:.3s;display:flex;align-items:center;gap:4px}
+.ma .yl{background:#dc2626;color:#fff}.ma .yl:hover{background:#b91c1c}
+.ma .cp{background:rgba(255,255,255,.08);color:#fff}.ma .cp:hover{background:rgba(255,255,255,.15)}
+.ma .ps{background:linear-gradient(135deg,#ec4899,#9333ea);color:#fff}
+
+/* ===== SOCIAL MODAL ===== */
+.sm .mco{max-width:1000px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px;background:#1e293b;border-radius:14px}
+@media(max-width:768px){.sg{grid-template-columns:1fr}}
+.sl{display:flex;flex-direction:column;gap:12px}
+.sl .fl label{display:block;font-size:11px;font-weight:500;color:#94a3b8;margin-bottom:4px}
+.sl .fl input,.sl .fl textarea{width:100%;padding:8px 12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;color:#fff;font-size:12px;outline:0}
+.sl .fl input:focus{border-color:#22c55e}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.po{padding:8px;border-radius:8px;border:2px solid transparent;cursor:pointer;transition:.3s;background:rgba(255,255,255,.03);color:#64748b;font-size:9px;text-align:center}
+.po.sl2{border-color:#22c55e;background:rgba(34,197,94,.08);color:#fff}
+.po .e{font-size:16px;display:block;margin-bottom:2px}
+.cg{display:flex;flex-wrap:wrap;gap:4px}
+.co2{width:30px;height:30px;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:.3s}
+.co2.sl2{border-color:#fff}
+.pp{aspect-ratio:var(--r);border-radius:14px;overflow:hidden;position:relative;max-width:360px;margin:0 auto}
+.pp .bg{position:absolute;inset:0}
+.pp .ct{position:relative;height:100%;display:flex;flex-direction:column;padding:16px}
+.pp .br{margin-bottom:auto}
+.pp .br span{display:inline-block;padding:4px 10px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);border-radius:6px;font-size:11px;font-weight:700;color:#fff}
+.pp .ce{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.pp .tp{width:100px;height:75px;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.25);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.pp .tp img{width:100%;height:100%;object-fit:cover}
+.pp .lt{padding:3px 8px;border-radius:20px;font-size:9px;font-weight:700;color:#fff}
+.pp .pt{font-size:16px;font-weight:700;color:#fff;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.pp .bt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pp .bt .ca{padding:3px 8px;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);border-radius:6px;font-size:9px;font-weight:600;color:#fff;text-transform:uppercase}
+.pp .bt .ct2{font-size:10px;color:rgba(255,255,255,.8)}
+.sa{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sa button,.sa a{padding:6px 12px;border-radius:7px;font-size:10px;font-weight:600;border:none;cursor:pointer;text-decoration:none;transition:.3s}
+.sa .wa{background:#25d366;color:#fff}
+.sa .tg{background:#0088cc;color:#fff}
+.sa .fb{background:#1877f2;color:#fff}
+.sa .tw{background:#000;color:#fff}
+.sa .cp2{background:rgba(255,255,255,.08);color:#fff}
+
+/* ===== ADMIN PANEL ===== */
+.ap{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);display:none;flex-direction:column;padding:20px;overflow-y:auto}
+.ap.sh{display:flex}
+.ap-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;max-width:800px;margin-left:auto;margin-right:auto;width:100%}
+.ap-h h2{font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+.ap-h button{padding:8px 16px;background:#ef4444;border:none;border-radius:8px;color:#fff;cursor:pointer;font-size:12px}
+.ap-c{max-width:800px;margin:0 auto;width:100%}
+.ap-c textarea{width:100%;height:400px;background:#0f172a;border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#fff;font-size:12px;padding:12px;font-family:monospace;outline:0;resize:vertical}
+.ap-c textarea:focus{border-color:#22c55e}
+.ap-c textarea.gr{height:200px}
+.ap-act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ap-act button{padding:8px 20px;border-radius:8px;font-size:12px;font-weight:600;border:none;cursor:pointer;transition:.3s}
+.ap-act .sv{background:linear-gradient(135deg,#22c55e,#eab308);color:#fff}
+.ap-act .ad{background:#2563eb;color:#fff}
+.ap-act .ap2{background:rgba(255,255,255,.08);color:#fff}
+.si{font-size:11px;color:#64748b;margin-bottom:8px;line-height:1.5}
+.si code{background:rgba(255,255,255,.05);padding:1px 6px;border-radius:4px;font-size:10px}
+
+/* ===== EMPTY / LOAD MORE ===== */
+.em{text-align:center;padding:50px 20px}
+.em .e{font-size:40px;margin-bottom:12px}
+.em h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.em p{color:#64748b;margin-bottom:14px;font-size:13px}
+.em button{padding:8px 18px;background:linear-gradient(135deg,#22c55e,#eab308);border:none;border-radius:10px;color:#fff;font-weight:600;cursor:pointer;font-size:12px}
+.lm{text-align:center;margin-top:20px}
+.lm button{padding:10px 28px;background:linear-gradient(135deg,#22c55e,#eab308);border:none;border-radius:10px;color:#fff;font-weight:600;font-size:13px;cursor:pointer;transition:.3s;box-shadow:0 4px 16px rgba(34,197,94,.15)}
+.lm button:hover{transform:scale(1.04);opacity:.9}
+
+/* ===== SHORTCUTS ===== */
+.scs{max-width:1200px;margin:0 auto;padding:20px 16px}
+.scb{background:rgba(15,23,42,.6);border:1px solid rgba(34,197,94,.08);border-radius:14px;padding:20px}
+.scb h2{font-size:18px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.scg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.sch h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;display:flex;align-items:center;gap:4px}
+.schl{display:flex;flex-direction:column;gap:4px}
+.schi{display:flex;align-items:center;justify-content:space-between;padding:4px 6px;border-radius:5px;transition:.3s}
+.schi:hover{background:rgba(255,255,255,.02)}
+.schi kbd{padding:2px 6px;background:#1e293b;border:1px solid #334155;border-radius:3px;font-family:monospace;font-size:9px}
+.schi .sd{font-size:10px;color:#64748b}
+
+/* ===== FOOTER ===== */
+.ft{background:#020617;border-top:1px solid rgba(34,197,94,.08);padding:32px 16px 20px}
+.ft-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+.ftb{display:flex;flex-direction:column;gap:10px}
+.ftb .fl{display:flex;align-items:center;gap:8px}
+.ftb .fl .i{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#22c55e,#eab308);display:flex;align-items:center;justify-content:center;font-size:16px}
+.ftb .fl h3{font-size:14px;font-weight:700}
+.ftb p{font-size:11px;color:#64748b;line-height:1.5}
+.fc h4{font-size:11px;font-weight:600;margin-bottom:10px;color:#fff}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.fc ul li{font-size:11px;color:#64748b;cursor:pointer;transition:.3s}
+.fc ul li:hover{color:#22c55e}
+.fs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fst{padding:8px;border-radius:7px;text-align:center}
+.fst.gr2{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.15)}
+.fst.ylw{background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.15)}
+.fst .v2{font-size:16px;font-weight:700}
+.fst.gr2 .v2{color:#22c55e}
+.fst.ylw .v2{color:#eab308}
+.fst .l2{font-size:8px;color:#64748b}
+.fb2{padding-top:14px;margin-top:20px;border-top:1px solid rgba(255,255,255,.04);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:11px;color:#475569}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+.hdr-in{height:50px}
+.hdr{height:53px}
+.logo-t h1{font-size:13px}
+.logo-i{width:28px;height:28px;font-size:14px}
+.srch{max-width:160px}
+.srch input{font-size:11px;padding:6px 8px 6px 24px}
+.srch .ic{left:8px;font-size:10px}
+.cn{top:53px}
+.sc .v{font-size:14px}
+.tg.gr{grid-template-columns:1fr}
+.sg{grid-template-columns:1fr}
+.pg{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+.srch{max-width:110px}
+.srch input{font-size:10px;padding:5px 6px 5px 20px}
+.cb{font-size:10px;padding:4px 8px}
+.lb{font-size:9px;padding:4px 8px}
+.hc h1{font-size:24px}
+.hst .n{font-size:18px}
+}
+
+/* ===== LOADING ===== */
+.ld{text-align:center;padding:40px;color:#64748b;font-size:14px}
+.ld .sp{width:32px;height:32px;border:3px solid rgba(34,197,94,.2);border-top-color:#22c55e;border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ===== NOTIFICATION ===== */
+.notif{position:fixed;top:70px;right:16px;z-index:500;padding:10px 16px;border-radius:10px;font-size:12px;color:#fff;display:none;animation:su .3s ease-out;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.notif.sh{display:block}
+.notif.ok{background:#16a34a}.notif.er{background:#dc2626}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr" id="hdr"><div class="hdr-top"></div>
+<div class="hdr-in">
+  <div class="logo"><div class="logo-i">✨</div><div class="logo-t"><h1>Office Tips Hub</h1><p>100+ Videos • Daily Updated</p></div></div>
+  <div class="srch"><span class="ic">🔍</span><input type="text" id="srch" placeholder="🔍 Word, Excel, PPT, Google..." oninput="doSearch(this.value)"><button class="cl" id="clr" onclick="clrSearch()">✕</button></div>
+</div></div>
+
+<!-- FIXED BUTTONS -->
+<button class="lang-b" id="lngBtn" onclick="tglLang()">🌐 <span id="lngTxt">اردو</span></button>
+<button class="admin-b" onclick="openAdmin()">⚙️ Admin</button>
+<button class="scrl-t" id="scrlT" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif"></div>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-bg"><div class="o o1"></div><div class="o o2"></div></div>
+<div class="hc">
+  <div class="h-bdg"><span class="sp">✦</span> <span id="hBadge">100+ Videos • Auto Updated Daily</span> <span>→</span></div>
+  <h1><span class="l1">Office Tips &</span><br><span class="l2">Tricks Hub</span></h1>
+  <p>Word • Excel • PowerPoint • FrontPage • Google<span class="u">تمام Tips & Tricks ایک جگہ — 1990 سے 2026 تک</span></p>
+  <div class="lvls">
+    <div class="lvl l1"><span>🌱</span><div><div class="t">Level 1</div><div class="s">Beginner / ابتدائی</div></div></div>
+    <div class="lvl l2"><span>🚀</span><div><div class="t">Level 2</div><div class="s">Intermediate / درمیانی</div></div></div>
+    <div class="lvl l3"><span>🔥</span><div><div class="t">Level 3</div><div class="s">Expert / ماہر</div></div></div>
+  </div>
+  <div class="hst"><div><div class="n">100+</div><div class="l">Videos</div></div><div><div class="n">200+</div><div class="l">Shortcuts</div></div><div><div class="n">Live</div><div class="l">YouTube</div></div><div><div class="n">Free</div><div class="l">Download</div></div></div>
+  <div class="hct"><a href="#ts" class="p">▶ Watch Tips Now</a><a href="#ts" class="s">⚡ Shorts & Tricks</a></div>
+</div>
+<div class="wv"><svg viewBox="0 0 1440 30" preserveAspectRatio="none"><path d="M0 15L48 13.7C96 12.3 192 9.6 288 11C384 12.3 480 17.7 576 17.7C672 17.7 768 12.3 864 11C960 9.6 1056 12.3 1152 13.7C1248 15 1344 15 1392 15L1440 15V30H1392C1344 30 1248 30 1152 30C1056 30 960 30 864 30C768 30 672 30 576 30C480 30 384 30 288 30C192 30 96 30 48 30H0V15Z" fill="#020617"/></svg></div>
+</section>
+
+<!-- CAT NAV -->
+<nav class="cn" id="cn"><div class="cn-in"><div class="ct" id="ct"></div><div class="lt" id="lt"></div></div></nav>
+
+<!-- STATS -->
+<section class="st"><div class="stg" id="stg"></div></section>
+
+<!-- UPDATES -->
+<section class="up"><div class="ub">
+  <div class="uh"><div class="i">🔔</div><div><h2 id="updTitle">Daily Updates ✨</h2><div class="sb" id="updSub">Fresh Content Daily • تازہ ترین</div></div></div>
+  <div class="ul" id="ul"></div>
+  <div class="ut"><div class="tk" id="tk"></div></div>
+</div></section>
+
+<!-- TIPS -->
+<section class="ts" id="ts">
+  <div class="sh">
+    <div><h2 id="secTitle">🌟 All Tips & Tricks</h2><p id="secSub">0 videos found</p></div>
+    <div class="co">
+      <div class="fg" id="typF"><button class="fb on" data-t="all" onclick="setTyp('all')">All</button><button class="fb" data-t="video" onclick="setTyp('video')">🎬</button><button class="fb" data-t="short" onclick="setTyp('short')">⚡</button></div>
+      <div style="position:relative"><button class="so" onclick="tglSrt()">↕ <span id="srtLbl">Newest</span></button><div class="sdd" id="srtDd"></div></div>
+      <div class="vt"><button class="vb on" onclick="setVw('grid')">⊞</button><button class="vb" onclick="setVw('list')">☰</button></div>
+    </div>
+  </div>
+  <div id="lvlBnr"></div>
+  <div id="tg" class="tg gr"><div class="ld"><div class="sp"></div>Loading videos...</div></div>
+  <div class="lm" id="ldMr"></div>
+  <div class="em" id="emp" style="display:none"><div class="e">🔍</div><h3 id="empT">No videos found</h3><p id="empD">Try different search or category</p><button onclick="rstFltrs()">🔄 Reset Filters</button></div>
+</section>
+
+<!-- SHORTCUTS -->
+<section class="scs"><div class="scb"><h2>⌨️ Quick Reference — Must-Know Shortcuts</h2><div class="scg" id="scg"></div></div></section>
+
+<!-- FOOTER -->
+<footer class="ft"><div class="ft-in">
+  <div class="ftb"><div class="fl"><div class="i">✨</div><h3>Office Tips Hub</h3></div><p>تمام Microsoft Office & Google Tips ایک جگہ۔ Word, Excel, PowerPoint, FrontPage کے سارے Tips & Tricks with Videos.</p></div>
+  <div class="fc"><h4>Quick Links</h4><ul><li onclick="setCat('word')">📝 MS Word</li><li onclick="setCat('excel')">📊 MS Excel</li><li onclick="setCat('powerpoint')">📽️ PowerPoint</li><li onclick="setCat('google')">🔍 Google</li></ul></div>
+  <div class="fc"><h4>Features</h4><ul><li>🎬 100+ Videos</li><li>🔗 Share Links</li><li>⬇️ Download</li><li>🌐 Urdu + English</li></ul></div>
+  <div class="fc"><h4>Stay Updated</h4><div class="fs"><div class="fst gr2"><div class="v2">100+</div><div class="l2">Videos</div></div><div class="fst ylw"><div class="v2">Daily</div><div class="l2">Updates</div></div></div></div>
+</div><div class="fb2"><span>Made with ♥ Office Tips Hub © 2026</span><span>Videos from YouTube • Educational use</span></div></footer>
+
+<!-- VIDEO MODAL -->
+<div class="mo" id="vidMo" onclick="closeVid(event)"><button class="mc2" onclick="closeVid()">✕</button>
+<div class="mco" onclick="event.stopPropagation()">
+  <div class="mv land" id="vidC"><iframe id="vidIfr" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div>
+  <div class="ma" id="vidActs"></div>
+</div></div>
+
+<!-- SOCIAL MODAL -->
+<div class="mo sm" id="socMo" onclick="closeSoc(event)"><button class="mc2" onclick="closeSoc()">✕</button>
+<div class="mco" onclick="event.stopPropagation()">
+  <div style="background:#1e293b;border-radius:14px;overflow:hidden">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)">
+      <div style="display:flex;align-items:center;gap:8px"><div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#ec4899,#9333ea);display:flex;align-items:center;justify-content:center;font-size:14px">📤</div><div><h3 style="font-size:14px;font-weight:700">Create Social Post</h3><p style="font-size:10px;color:#64748b">For Facebook, Instagram, X, Stories</p></div></div>
+      <button style="padding:6px 10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:7px;color:#fff;font-size:10px;cursor:pointer" onclick="tglSocLang()">🌐 <span id="socLangTxt">اردو</span></button>
+    </div>
+    <div class="sg"><div class="sl" id="socL"></div><div id="socP"></div></div>
+  </div>
+</div></div>
+
+<!-- ADMIN PANEL -->
+<div class="ap" id="adminP">
+  <div class="ap-h"><h2>⚙️ Admin Panel — Manage Videos</h2><button onclick="closeAdmin()">✕ Close</button></div>
+  <div class="ap-c">
+    <p class="si">📝 <strong>Add a new video:</strong> Copy this template and paste at end of DATA section, then click Save.</p>
+    <div class="si" id="tmplSi"></div>
+    <p class="si">🔄 <strong>Daily Updates:</strong> Add new items to <code>dailyUpd</code> array.</p>
+    <textarea id="dataEdt" class="gr"></textarea>
+    <div class="ap-act">
+      <button class="sv" onclick="saveData()">💾 Save & Reload</button>
+      <button class="ad" onclick="addTemplate()">➕ Add Video Template</button>
+      <button class="ap2" onclick="exportData()">📤 Export JSON</button>
+      <button class="ap2" onclick="document.getElementById('importFile').click()">📥 Import JSON</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+      <button class="ap2" style="background:#dc2626;color:#fff" onclick="clearStorage()">🗑️ Clear Saved Data</button>
+      <button class="ap2" onclick="resetData()">🔄 Reset to Default</button>
+    </div>
+    <p class="si" style="margin-top:8px;color:#22c55e">✅ <strong>Data auto-saves to browser localStorage</strong> — survives page refresh, browser close, and GitHub Pages redeploy! Changes are permanent until you clear them.</p>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// 📦 DATA SECTION - EDIT THIS TO ADD/MODIFY VIDEOS
+// ============================================================
+// FORMAT: {id:'uniq',title:'English Title',titleUr:'اردو عنوان',desc:'English desc',descUr:'اردو تفصیل',cat:'word|excel|powerpoint|frontpage|google',sub:'Category',vid:'YouTubeVideoID',type:'video|short',lvl:'beginner|intermediate|advanced',date:'2024-01-01',tags:['tag1','tag2'],views:'1.2M',isNew:0,isTrending:0,chnl:'Channel Name'}
+// ============================================================
+
+var TIPS_DATA = [
+{id:'w1',title:'Microsoft Word Tutorial - Beginners Level 1',titleUr:'مائیکروسافٹ ورڈ ٹیوٹوریل - ابتدائیہ لیول 1',desc:'Complete beginner tutorial for Microsoft Word. Learn text formatting, styles, layout, images, headers, footers, page numbers and more.',descUr:'مائیکروسافٹ ورڈ کے لیے مکمل ابتدائی ٹیوٹوریل۔',cat:'word',sub:'Full Course',vid:'HC13M8FGlNc',type:'video',lvl:'beginner',date:'2024-01-15',tags:['beginner','basics','microsoft word'],views:'12M+',chnl:"Teacher's Tech"},
+{id:'w2',title:'Microsoft Word Tutorial For Beginners 2024',titleUr:'مائیکروسافٹ ورڈ ٹیوٹوریل برائے ابتدائی 2024',desc:'Step by step Microsoft Word tutorial covering everything from creating documents to advanced formatting.',descUr:'مرحلہ وار مکمل ورڈ ٹیوٹوریل۔',cat:'word',sub:'Full Course',vid:'54ryNvuWgSg',type:'video',lvl:'beginner',date:'2024-06-01',tags:['word 2024','complete','basics'],views:'8.5M+',chnl:'MyOnlineTrainingHub'},
+{id:'w3',title:'Word Basics - Fonts Paragraphs Page Setup',titleUr:'ورڈ بنیادی باتیں - فونٹس پیراگراف پیج سیٹ اپ',desc:'Master basic formatting in Word: fonts, paragraph alignment, spacing, margins, and page setup.',descUr:'ورڈ میں بنیادی فارمیٹنگ سیکھیں۔',cat:'word',sub:'Formatting',vid:'qY95fNIBhJE',type:'video',lvl:'beginner',date:'2023-03-10',tags:['formatting','fonts','paragraph'],views:'890K+',chnl:'Excel Tutorial'},
+{id:'w4',title:'Microsoft Word Full Course Beginners',titleUr:'مائیکروسافٹ ورڈ مکمل کورس',desc:'Complete Word tutorial covering all basic features. Perfect for beginners.',descUr:'مکمل ورڈ ٹیوٹوریل برائے ابتدائی۔',cat:'word',sub:'Full Course',vid:'M0kEuBVSQik',type:'video',lvl:'beginner',date:'2024-11-15',tags:['complete course','beginner'],views:'3.2M+',chnl:'Bismark IQ Tech'},
+{id:'w5',title:'Word Styles Themes Formatting',titleUr:'ورڈ اسٹائلز تھیمز فارمیٹنگ',desc:'Learn how to use styles, themes, and quick formatting tools in Microsoft Word.',descUr:'ورڈ میں اسٹائلز، تھیمز سیکھیں۔',cat:'word',sub:'Styles',vid:'rxzzKL5QKjw',type:'video',lvl:'beginner',date:'2024-04-12',tags:['styles','themes'],views:'1.2M+',chnl:'Skills Factory'},
+{id:'w6',title:'Word Mail Merge Made SUPER Easy',titleUr:'ورڈ میل مرج بہت آسان',desc:'Learn mail merge in Word step by step. Create personalized letters, emails, and labels automatically.',descUr:'ورڈ میں میل مرج مرحلہ وار سیکھیں۔',cat:'word',sub:'Mail Merge',vid:'ZSv_Sadn_eo',type:'video',lvl:'intermediate',date:'2025-02-17',tags:['mail merge','letters','labels'],views:'4.2M+',isNew:1,isTrending:1,chnl:'The Software Pro'},
+{id:'w7',title:'Mail Merge From Excel',titleUr:'ایکسل سے میل مرج',desc:'Create 100s of letters in minutes using mail merge with Excel. Step by step guide.',descUr:'ایکسل سے میل مرج سے سینکڑوں خطوط بنائیں۔',cat:'word',sub:'Mail Merge',vid:'KAAL5jVlHcs',type:'video',lvl:'intermediate',date:'2023-11-25',tags:['mail merge','excel'],views:'3.8M+',chnl:'Ready Steady Excel'},
+{id:'w8',title:'Headers Footers Page Numbers Word',titleUr:'ورڈ میں ہیڈر فوٹر صفحہ نمبر',desc:'Add professional headers, footers and automatic page numbers to your Word documents.',descUr:'ورڈ میں ہیڈر، فوٹر اور صفحہ نمبر شامل کریں۔',cat:'word',sub:'Formatting',vid:'DzPhjLPLLeg',type:'video',lvl:'intermediate',date:'2022-07-04',tags:['headers','footers','page numbers'],views:'2.1M+',chnl:'Skills Factory'},
+{id:'w9',title:'Word Tables Create Format Like Pro',titleUr:'ورڈ ٹیبلز پرو کی طرح',desc:'Master tables in Word: create, format, merge cells, sort data, and customize.',descUr:'ورڈ میں ٹیبلز میں مہارت حاصل کریں۔',cat:'word',sub:'Tables',vid:'QBhgAds4Ums',type:'video',lvl:'intermediate',date:'2024-11-19',tags:['tables','formatting'],views:'1.5M+',chnl:'Simon Sez IT'},
+{id:'w10',title:'Word Keyboard Shortcuts Top 50',titleUr:'ورڈ کی بورڈ شارٹ کٹس ٹاپ 50',desc:'Boost your productivity with 50 essential Word keyboard shortcuts.',descUr:'50 ضروری ورڈ شارٹ کٹس۔',cat:'word',sub:'Shortcuts',vid:'lS9_4emlmlk',type:'video',lvl:'intermediate',date:'2023-09-25',tags:['shortcuts','keyboard'],views:'980K+',chnl:'Technology for Teachers'},
+{id:'w11',title:'Track Changes Comments Word',titleUr:'ورڈ ٹریک چینجز کمنٹس',desc:'Collaborate effectively using Track Changes. Add, edit, accept and reject comments.',descUr:'ٹریک چینجز سے مؤثر تعاون کریں۔',cat:'word',sub:'Collaboration',vid:'Opu7q4oUEhU',type:'video',lvl:'intermediate',date:'2025-11-20',tags:['track changes','comments'],views:'560K+',chnl:'Presentation Genius'},
+{id:'w12',title:'Advanced Word Macros Automation',titleUr:'ایڈوانسڈ ورڈ میکروز آٹومیشن',desc:'Automate repetitive tasks in Word using macros. Record and run VBA macros.',descUr:'میکروز سے ورڈ میں کام خودکار کریں۔',cat:'word',sub:'Macros',vid:'C3miLbYD1To',type:'video',lvl:'advanced',date:'2024-10-20',tags:['macros','VBA','automation'],views:'890K+',chnl:'One Skill PowerPoint'},
+{id:'w13',title:'Word Forms Create Fillable Forms',titleUr:'ورڈ فارمز فل ایبل فارم',desc:'Create professional fillable forms in Word with text fields, checkboxes, and dropdowns.',descUr:'ورڈ میں پیشہ ورانہ فارم بنائیں۔',cat:'word',sub:'Forms',vid:'8Ob8Hre_SnI',type:'video',lvl:'advanced',date:'2024-01-14',tags:['forms','fillable'],views:'1.2M+',chnl:'Simon Sez IT'},
+{id:'w14',title:'Word Document Security Protection',titleUr:'ورڈ دستاویز حفاظت',desc:'Protect Word documents with passwords, restrict editing, and add digital signatures.',descUr:'پاس ورڈز سے ورڈ دستاویزات کی حفاظت کریں۔',cat:'word',sub:'Security',vid:'8hTzlmmRbBM',type:'video',lvl:'advanced',date:'2025-01-16',tags:['security','password'],views:'670K+',isNew:1,chnl:'Excel Expert'},
+{id:'e1',title:'Excel Tutorial Beginners Full Course',titleUr:'ایکسل ٹیوٹوریل مکمل کورس',desc:'Complete Excel course from scratch. Learn cells, formulas, charts, tables and more.',descUr:'شروع سے مکمل ایکسل کورس۔',cat:'excel',sub:'Full Course',vid:'Vl0H-qTclOg',type:'video',lvl:'beginner',date:'2020-10-28',tags:['excel','full course','beginner'],views:'15M+',chnl:'Shad Sluiter'},
+{id:'e2',title:'Excel Tutorial Beginners Learn Fast',titleUr:'ایکسل ٹیوٹوریل تیزی سے سیکھیں',desc:'Learn Excel basics fast. Cells, formulas, formatting, charts and essential functions.',descUr:'ایکسل کی بنیادی باتیں تیزی سے سیکھیں۔',cat:'excel',sub:'Quick Start',vid:'F7aPazuS8QY',type:'video',lvl:'beginner',date:'2021-10-05',tags:['excel','basics','fast'],views:'6.5M+',chnl:'Simple Sheets'},
+{id:'e3',title:'Excel Complete Tutorial Beginners',titleUr:'ایکسل مکمل ٹیوٹوریل',desc:'All Excel basics explained. From data entry to formatting to simple formulas.',descUr:'ایکسل کی تمام بنیادی باتیں۔',cat:'excel',sub:'Full Course',vid:'qY95fNIBhJE',type:'video',lvl:'beginner',date:'2023-02-05',tags:['excel','complete','tutorial'],views:'8.2M+',chnl:'Learnit Training'},
+{id:'e4',title:'Excel Basic Formulas SUM AVERAGE COUNT',titleUr:'ایکسل بنیادی فارمولے',desc:'Learn essential Excel formulas: SUM, AVERAGE, COUNT, MAX, MIN.',descUr:'ضروری ایکسل فارمولے سیکھیں۔',cat:'excel',sub:'Formulas',vid:'q_EvK1Ycbek',type:'video',lvl:'beginner',date:'2023-07-21',tags:['SUM','AVERAGE','COUNT'],views:'5.1M+',chnl:'Simply Learn'},
+{id:'e5',title:'Excel Charts Create Beautiful Charts',titleUr:'ایکسل چارٹس خوبصورت چارٹس',desc:'Create bar charts, pie charts, line charts and column charts in Excel.',descUr:'ایکسل میں خوبصورت چارٹس بنائیں۔',cat:'excel',sub:'Charts',vid:'y90dASPh9sQ',type:'video',lvl:'beginner',date:'2017-05-23',tags:['charts','graphs'],views:'3.8M+',chnl:'Excel Bytes'},
+{id:'e6',title:'Excel Data Entry Cell Formatting',titleUr:'ایکسل ڈیٹا انٹری سیل فارمیٹنگ',desc:'Master data entry, cell formatting, number formats, and data validation in Excel.',descUr:'ایکسل میں ڈیٹا انٹری اور سیل فارمیٹنگ۔',cat:'excel',sub:'Data Entry',vid:'heZPFd9U768',type:'video',lvl:'beginner',date:'2025-12-23',tags:['data entry','formatting'],views:'1.8M+',chnl:'Learn Google'},
+{id:'e7',title:'Excel VLOOKUP Complete Tutorial',titleUr:'ایکسل VLOOKUP مکمل',desc:'Master VLOOKUP function. Find and retrieve data from tables easily.',descUr:'VLOOKUP فنکشن میں مہارت حاصل کریں۔',cat:'excel',sub:'Functions',vid:'y90dASPh9sQ',type:'video',lvl:'intermediate',date:'2024-03-15',tags:['VLOOKUP','lookup'],views:'12M+',isTrending:1,chnl:'Excel Bytes'},
+{id:'e8',title:'Excel VLOOKUP All You Need',titleUr:'ایکسل VLOOKUP ضروری',desc:'Deep dive into VLOOKUP with examples. Full record retrieval and advanced techniques.',descUr:'VLOOKUP میں گہرائی سے مثالیں۔',cat:'excel',sub:'Functions',vid:'-hJxIMBbmZY',type:'video',lvl:'intermediate',date:'2023-03-26',tags:['VLOOKUP','advanced'],views:'8.5M+',chnl:'Excel Campus'},
+{id:'e9',title:'Excel VLOOKUP Hindi Urdu',titleUr:'ایکسل VLOOKUP اردو',desc:'Excel VLOOKUP explained in Hindi/Urdu. Easy to understand examples.',descUr:'ایکسل VLOOKUP اردو میں۔',cat:'excel',sub:'Functions',vid:'8hTzlmmRbBM',type:'video',lvl:'intermediate',date:'2025-01-16',tags:['VLOOKUP','hindi','urdu'],views:'2.1M+',isNew:1,chnl:'Excel Expert Hindi'},
+{id:'e10',title:'Excel Pivot Tables Complete',titleUr:'ایکسل پیوٹ ٹیبلز',desc:'Create Pivot Tables to analyze data. Summarize, sort, filter large datasets.',descUr:'ڈیٹا تجزیہ کے لیے پیوٹ ٹیبلز۔',cat:'excel',sub:'Pivot Tables',vid:'q_EvK1Ycbek',type:'video',lvl:'intermediate',date:'2023-07-21',tags:['pivot table','data analysis'],views:'5.1M+',chnl:'Simply Learn'},
+{id:'e11',title:'Conditional Formatting Excel',titleUr:'ایکسل کنڈیشنل فارمیٹنگ',desc:'Highlight cells with colors, create heat maps, use conditional formatting rules.',descUr:'سیلز کو رنگوں سے ہائی لائٹ کریں۔',cat:'excel',sub:'Formatting',vid:'F7aPazuS8QY',type:'video',lvl:'intermediate',date:'2021-10-05',tags:['conditional formatting'],views:'2.8M+',chnl:'Simple Sheets'},
+{id:'e12',title:'Data Validation Dropdown Lists',titleUr:'ڈیٹا ویلیڈیشن ڈراپ ڈاؤن',desc:'Create dropdown lists, data validation rules, and prevent data entry errors.',descUr:'ڈراپ ڈاؤن اور ڈیٹا ویلیڈیشن بنائیں۔',cat:'excel',sub:'Data Entry',vid:'8Ob8Hre_SnI',type:'video',lvl:'intermediate',date:'2024-01-14',tags:['dropdown','validation'],views:'2.3M+',chnl:'Simon Sez IT'},
+{id:'e13',title:'Advanced Excel Full Course 2024',titleUr:'ایڈوانسڈ ایکسل مکمل 2024',desc:'Advanced Excel: Power Query, Power Pivot, advanced formulas, macros and VBA.',descUr:'ایڈوانسڈ ایکسل: پاور کوئری میکروز VBA۔',cat:'excel',sub:'Full Course',vid:'8Ob8Hre_SnI',type:'video',lvl:'advanced',date:'2024-01-14',tags:['advanced','power query','VBA'],views:'4.5M+',chnl:'Simon Sez IT'},
+{id:'e14',title:'INDEX MATCH vs VLOOKUP',titleUr:'INDEX MATCH بمقابلہ VLOOKUP',desc:'Learn why INDEX MATCH is more powerful than VLOOKUP with practical examples.',descUr:'INDEX MATCH کیوں بہتر ہے۔',cat:'excel',sub:'Functions',vid:'-hJxIMBbmZY',type:'video',lvl:'advanced',date:'2023-03-26',tags:['INDEX','MATCH','advanced'],views:'3.2M+',chnl:'Excel Campus'},
+{id:'e15',title:'Excel Macros VBA Complete Course',titleUr:'ایکسل میکروز VBA مکمل',desc:'Introduction to Excel VBA. Record macros, write code, and automate tasks.',descUr:'ایکسل VBA کا تعارف۔',cat:'excel',sub:'Macros',vid:'R0plstPSyQ',type:'video',lvl:'advanced',date:'2021-10-10',tags:['VBA','macros','automation'],views:'2.8M+',chnl:'Excel Macro Class'},
+{id:'e16',title:'Complete Excel Course Beginner Expert',titleUr:'مکمل ایکسل کورس',desc:'From zero to Excel expert. All formulas, functions, pivot tables, charts covered.',descUr:'صفر سے ایکسل ماہر تک۔',cat:'excel',sub:'Full Course',vid:'q_EvK1Ycbek',type:'video',lvl:'advanced',date:'2023-07-21',tags:['complete','advanced'],views:'6.8M+',isTrending:1,chnl:'Simply Learn'},
+{id:'p1',title:'PowerPoint 2025 Beginner Expert',titleUr:'پاورپوائنٹ 2025 مکمل',desc:'Complete PowerPoint course. Learn slides, animations, transitions, and more.',descUr:'مکمل پاورپوائنٹ کورس۔',cat:'powerpoint',sub:'Full Course',vid:'QBhgAds4Ums',type:'video',lvl:'beginner',date:'2024-11-19',tags:['powerpoint','complete'],views:'7.8M+',chnl:'Simon Sez IT'},
+{id:'p2',title:'PowerPoint Tutorial Full Course Hindi',titleUr:'پاورپوائنٹ ٹیوٹوریل مکمل',desc:'Learn PowerPoint in Hindi/Urdu. Complete tutorial from scratch.',descUr:'اردو میں پاورپوائنٹ سیکھیں۔',cat:'powerpoint',sub:'Full Course',vid:'xsR1szLjvRM',type:'video',lvl:'beginner',date:'2023-02-20',tags:['powerpoint','hindi','urdu'],views:'9.2M+',chnl:'Technical Gyan'},
+{id:'p3',title:'PowerPoint Tutorial Beginners 2024',titleUr:'پاورپوائنٹ ٹیوٹوریل 2024',desc:'Start your PowerPoint journey. Create professional presentations from scratch.',descUr:'شروع سے پیشہ ورانہ پریزنٹیشنز۔',cat:'powerpoint',sub:'Basics',vid:'rxzzKL5QKjw',type:'video',lvl:'beginner',date:'2024-04-12',tags:['powerpoint','2024'],views:'4.5M+',chnl:'Skills Factory'},
+{id:'p4',title:'PowerPoint Complete 13 Minutes',titleUr:'پاورپوائنٹ 13 منٹ میں',desc:'Quick but complete PowerPoint tutorial covering all essential features.',descUr:'13 منٹ میں مکمل پاورپوائنٹ۔',cat:'powerpoint',sub:'Quick',vid:'DzPhjLPLLeg',type:'video',lvl:'beginner',date:'2022-07-04',tags:['powerpoint','quick'],views:'3.9M+',chnl:'Skills Factory'},
+{id:'p5',title:'PowerPoint Animations Transitions Guide',titleUr:'پاورپوائنٹ اینیمیشنز',desc:'Master PowerPoint animations. Entrance, emphasis, exit effects and transitions.',descUr:'پاورپوائنٹ اینیمیشنز میں مہارت۔',cat:'powerpoint',sub:'Animation',vid:'DzPhjLPLLeg',type:'video',lvl:'intermediate',date:'2022-07-04',tags:['animations','transitions'],views:'3.5M+',chnl:'Skills Factory'},
+{id:'p6',title:'PowerPoint Morph Transition POWER Tips',titleUr:'پاورپوائنٹ مورف ٹپس',desc:'Use Morph transition for cinematic presentations. Advanced morph animation tips.',descUr:'سنیمیٹک پریزنٹیشنز کے لیے مورف۔',cat:'powerpoint',sub:'Morph',vid:'nZ8_O60aA6Y',type:'video',lvl:'intermediate',date:'2022-05-05',tags:['morph','transition'],views:'4.2M+',isTrending:1,chnl:'Presentation Process'},
+{id:'p7',title:'How To Use PowerPoint Morph',titleUr:'مورف ٹرانزیشن کیسے استعمال کریں',desc:'Learn to use Morph transition to animate objects, text, and shapes seamlessly.',descUr:'مورف ٹرانزیشن سے اینیمیٹ کریں۔',cat:'powerpoint',sub:'Morph',vid:'lS9_4emlmlk',type:'video',lvl:'intermediate',date:'2023-09-25',tags:['morph','animation'],views:'1.5M+',chnl:'Technology for Teachers'},
+{id:'p8',title:'PowerPoint Presentation Skills Masterclass',titleUr:'پاورپوائنٹ ماسٹرکلاس',desc:'Advanced PowerPoint presentation techniques. Professional animations and morph effects.',descUr:'ایڈوانسڈ پاورپوائنٹ تکنیک۔',cat:'powerpoint',sub:'Masterclass',vid:'C3miLbYD1To',type:'video',lvl:'advanced',date:'2024-10-20',tags:['advanced','masterclass'],views:'3.8M+',chnl:'One Skill PowerPoint'},
+{id:'p9',title:'Advanced PowerPoint Animation',titleUr:'ایڈوانسڈ پاورپوائنٹ اینیمیشن',desc:'Professional advanced animations. Combine morph, motion paths, and 3D effects.',descUr:'پیشہ ورانہ ایڈوانسڈ اینیمیشنز۔',cat:'powerpoint',sub:'Advanced',vid:'QBhgAds4Ums',type:'video',lvl:'advanced',date:'2024-11-19',tags:['advanced','3D'],views:'2.5M+',chnl:'Simon Sez IT'},
+{id:'g1',title:'Google Docs Tutorial Beginners',titleUr:'گوگل ڈاکس ٹیوٹوریل',desc:'Complete Google Docs tutorial. Learn to create, edit, share documents.',descUr:'مکمل گوگل ڈاکس ٹیوٹوریل۔',cat:'google',sub:'Docs',vid:'aoMMDlwEtwM',type:'video',lvl:'beginner',date:'2025-07-08',tags:['Google Docs','free'],views:'3.5M+',chnl:'Google Workspace'},
+{id:'g2',title:'Google Sheets Tutorial Get Started',titleUr:'گوگل شیٹس ٹیوٹوریل',desc:'Complete Google Sheets tutorial. Formulas, functions, charts, data analysis.',descUr:'مکمل گوگل شیٹس ٹیوٹوریل۔',cat:'google',sub:'Sheets',vid:'heZPFd9U768',type:'video',lvl:'intermediate',date:'2025-12-23',tags:['Google Sheets','formulas'],views:'4.2M+',isNew:1,chnl:'Learn Google'},
+{id:'g3',title:'Google Sheets Lesson 1 Beginners',titleUr:'گوگل شیٹس سبق 1',desc:'Start learning Google Sheets from scratch. Cells, formulas, and basic functions.',descUr:'شروع سے گوگل شیٹس سیکھیں۔',cat:'google',sub:'Sheets',vid:'G93P4DxryVE',type:'video',lvl:'beginner',date:'2022-10-17',tags:['Google Sheets','lesson 1'],views:'5.1M+',chnl:'Tiger Tips'},
+{id:'g4',title:'Google Workspace 2025 Full Tutorial',titleUr:'گوگل ورکسپیس 2025',desc:'Complete Google Workspace overview. Gmail, Drive, Docs, Sheets, Slides.',descUr:'مکمل گوگل ورکسپیس۔',cat:'google',sub:'Workspace',vid:'aoMMDlwEtwM',type:'video',lvl:'intermediate',date:'2025-07-08',tags:['Workspace','Gmail','Drive'],views:'2.5M+',chnl:'Google Workspace'},
+{id:'f1',title:'Microsoft FrontPage Getting Started',titleUr:'مائیکروسافٹ فرنٹ پیج',desc:'Learn Microsoft FrontPage basics. Create and publish simple websites.',descUr:'فرنٹ پیج کی بنیادی باتیں۔',cat:'frontpage',sub:'Basics',vid:'54ryNvuWgSg',type:'video',lvl:'beginner',date:'2024-06-01',tags:['FrontPage','website'],views:'89K+',chnl:'Tech Archives'},
+{id:'f2',title:'FrontPage Advanced CSS JavaScript',titleUr:'فرنٹ پیج ایڈوانسڈ CSS',desc:'Add CSS styles and JavaScript to FrontPage websites for modern design.',descUr:'فرنٹ پیج میں CSS اور JavaScript۔',cat:'frontpage',sub:'Advanced',vid:'rxzzKL5QKjw',type:'video',lvl:'advanced',date:'2024-04-12',tags:['CSS','JavaScript'],views:'28K+',chnl:'Skills Factory'},
+{id:'s1',title:'Excel VLOOKUP 60 Seconds',titleUr:'60 سیکنڈ VLOOKUP',desc:'Quick VLOOKUP tutorial in just 60 seconds. Perfect for revision.',descUr:'60 سیکنڈ VLOOKUP۔',cat:'excel',sub:'Quick',vid:'y90dASPh9sQ',type:'short',lvl:'intermediate',date:'2024-05-23',tags:['VLOOKUP','quick'],views:'5.2M+',isTrending:1,chnl:'Excel Bytes'},
+{id:'s2',title:'Word Mail Merge Quick Overview',titleUr:'ورڈ میل مرج فوری',desc:'Quick overview of Word mail merge feature in under 2 minutes.',descUr:'2 منٹ ورڈ میل مرج۔',cat:'word',sub:'Quick',vid:'ZSv_Sadn_eo',type:'short',lvl:'intermediate',date:'2025-02-17',tags:['mail merge','quick'],views:'2.8M+',chnl:'The Software Pro'},
+{id:'s3',title:'PowerPoint Shortcuts Must Know',titleUr:'پاورپوائنٹ شارٹ کٹس',desc:'Essential PowerPoint shortcuts to speed up your workflow.',descUr:'ضروری پاورپوائنٹ شارٹ کٹس۔',cat:'powerpoint',sub:'Shortcuts',vid:'DzPhjLPLLeg',type:'short',lvl:'beginner',date:'2022-07-04',tags:['shortcuts','powerpoint'],views:'1.8M+',chnl:'Skills Factory'},
+{id:'s4',title:'Excel SUMIF Function Quick',titleUr:'ایکسل SUMIF فنکشن',desc:'Use SUMIF to sum values based on conditions. Quick and easy.',descUr:'SUMIF سے مشروط جمع۔',cat:'excel',sub:'Quick',vid:'q_EvK1Ycbek',type:'short',lvl:'intermediate',date:'2023-07-21',tags:['SUMIF','conditional'],views:'3.4M+',chnl:'Simply Learn'},
+{id:'s5',title:'Word Watermark Add 1 Minute',titleUr:'ورڈ واٹرمارک 1 منٹ',desc:'Add text and image watermarks to Word documents quickly.',descUr:'ورڈ میں واٹرمارک شامل کریں۔',cat:'word',sub:'Quick',vid:'HC13M8FGlNc',type:'short',lvl:'beginner',date:'2024-01-15',tags:['watermark','quick'],views:'890K+',chnl:"Teacher's Tech"},
+{id:'s6',title:'PowerPoint Morph 3D Rotation',titleUr:'پاورپوائنٹ مورف 3D',desc:'Create stunning 3D rotation effects using PowerPoint Morph transition.',descUr:'مورف سے 3D گردش اثرات۔',cat:'powerpoint',sub:'Quick',vid:'Opu7q4oUEhU',type:'short',lvl:'intermediate',date:'2025-11-20',tags:['morph','3D'],views:'980K+',isNew:1,chnl:'Presentation Genius'},
+{id:'s7',title:'Excel Data Validation Stop Errors',titleUr:'ایکسل ڈیٹا ویلیڈیشن',desc:'Prevent data entry errors with Excel data validation tool.',descUr:'ڈیٹا ویلیڈیشن سے غلطیاں روکیں۔',cat:'excel',sub:'Quick',vid:'8Ob8Hre_SnI',type:'short',lvl:'beginner',date:'2024-01-14',tags:['data validation'],views:'1.5M+',chnl:'Simon Sez IT'},
+{id:'s8',title:'Word TOC Auto Create',titleUr:'ورڈ فہرست مضامین خودکار',desc:'Create automatic table of contents in Word with page numbers.',descUr:'خودکار فہرست مضامین بنائیں۔',cat:'word',sub:'Quick',vid:'HC13M8FGlNc',type:'short',lvl:'intermediate',date:'2024-01-15',tags:['TOC','table of contents'],views:'2.1M+',chnl:"Teacher's Tech"},
+{id:'s9',title:'PowerPoint SmartArt Org Chart',titleUr:'پاورپوائنٹ سمارٹ آرٹ',desc:'Create professional org charts using SmartArt in PowerPoint.',descUr:'سمارٹ آرٹ سے پیشہ ورانہ چارٹ۔',cat:'powerpoint',sub:'Quick',vid:'QBhgAds4Ums',type:'short',lvl:'beginner',date:'2024-11-19',tags:['SmartArt','org chart'],views:'1.8M+',chnl:'Simon Sez IT'},
+{id:'s10',title:'Excel XLOOKUP New Function',titleUr:'ایکسل XLOOKUP نیا فنکشن',desc:'Master XLOOKUP, the new powerful lookup function replacing VLOOKUP.',descUr:'XLOOKUP نیا VLOOKUP متبادل۔',cat:'excel',sub:'Quick',vid:'-hJxIMBbmZY',type:'short',lvl:'advanced',date:'2023-03-26',tags:['XLOOKUP','new'],views:'2.2M+',isNew:1,chnl:'Excel Campus'},
+];
+
+var dailyUpd = [
+{date:'2026-03-10',text:'نیا: ایکسل VLOOKUP مکمل ٹیوٹوریل!',textEn:'NEW: Excel VLOOKUP Complete Tutorial!',cat:'excel'},
+{date:'2026-03-09',text:'پاورپوائنٹ مورف ٹرانزیشن ٹپس',textEn:'PowerPoint Morph Transition tips',cat:'powerpoint'},
+{date:'2026-03-08',text:'گوگل شیٹس مکمل ٹیوٹوریل',textEn:'Google Sheets Complete Tutorial',cat:'google'},
+{date:'2026-03-07',text:'ورڈ میل مرج گائیڈ - منٹوں میں خطوط',textEn:'Word Mail Merge guide',cat:'word'},
+{date:'2026-03-06',text:'ایکسل کنڈیشنل فارمیٹنگ',textEn:'Excel Conditional Formatting',cat:'excel'},
+{date:'2026-03-05',text:'پاورپوائنٹ ماسٹرکلاس اپ لوڈ!',textEn:'PowerPoint Masterclass uploaded!',cat:'powerpoint'},
+{date:'2026-03-04',text:'ورڈ فارمز - فل ایبل فارم',textEn:'Word Forms - Fillable forms',cat:'word'},
+{date:'2026-03-03',text:'گوگل ڈاکس مکمل ٹیوٹوریل',textEn:'Google Docs Complete Tutorial',cat:'google'},
+{date:'2026-03-02',text:'ایکسل پیوٹ ٹیبلز - ڈیٹا تجزیہ',textEn:'Excel Pivot Tables',cat:'excel'},
+{date:'2026-03-01',text:'نئے شارٹس: 10 سیکنڈ میں ٹپس!',textEn:'New Shorts: Learn in 10 seconds!',cat:'shorts'},
+];
+
+var shortcutsData = [
+{cat:'word',title:'MS Word',clr:'#60a5fa',emoji:'📝',items:[
+{key:'Ctrl+B',desc:'Bold Text'},{key:'Ctrl+I',desc:'Italic Text'},{key:'Ctrl+U',desc:'Underline'},
+{key:'Ctrl+S',desc:'Save'},{key:'Ctrl+Z',desc:'Undo'},{key:'Ctrl+P',desc:'Print'},
+{key:'Ctrl+H',desc:'Find & Replace'},{key:'Ctrl+A',desc:'Select All'}]},
+{cat:'excel',title:'MS Excel',clr:'#4ade80',emoji:'📊',items:[
+{key:'Ctrl+;',desc:'Insert Date'},{key:'F2',desc:'Edit Cell'},{key:'Alt+=',desc:'AutoSum'},
+{key:'Ctrl+D',desc:'Fill Down'},{key:'Ctrl+`',desc:'Show Formulas'},{key:'Ctrl+Space',desc:'Select Column'},
+{key:'Ctrl+Shift+L',desc:'Toggle Filter'},{key:'Ctrl+Shift+;',desc:'Insert Time'}]},
+{cat:'ppt',title:'PowerPoint',clr:'#fb923c',emoji:'📽️',items:[
+{key:'F5',desc:'Start Show'},{key:'Shift+F5',desc:'From Current'},{key:'Ctrl+M',desc:'New Slide'},
+{key:'Ctrl+D',desc:'Duplicate'},{key:'Ctrl+G',desc:'Group'},{key:'Esc',desc:'End Show'},
+{key:'B',desc:'Black Screen'},{key:'W',desc:'White Screen'}]}
+];
+
+var lvlNames = {beginner:'Beginner',intermediate:'Intermediate',advanced:'Expert'};
+var lvlNamesUr = {beginner:'ابتدائی',intermediate:'درمیانی',advanced:'ماہر'};
+var catEmojis = {word:'📝',excel:'📊',powerpoint:'📽️',frontpage:'🌐',google:'🔍',all:'🌟',shorts:'⚡'};
+var catColors = {word:'#3b82f6',excel:'#22c55e',powerpoint:'#f97316',frontpage:'#14b8a6',google:'#eab308',shorts:'#ef4444'};
+var catNames = {word:'MS Word',excel:'MS Excel',powerpoint:'PowerPoint',frontpage:'FrontPage',google:'Google',shorts:'Shorts'};
+var catNamesUr = {word:'ایم ایس ورڈ',excel:'ایم ایس ایکسل',powerpoint:'پاورپوائنٹ',frontpage:'فرنٹ پیج',google:'گوگل',shorts:'شارٹس'};
+
+// ============================================================
+// 🚀 APP STATE
+// ============================================================
+var lang = 'en', activeCat = 'all', activeLvl = 'all', typFltr = 'all';
+var srtBy = 'newest', vwMode = 'grid', srchQ = '', visCnt = 20;
+var curSocTip = null;
+
+// ============================================================
+// 💾 PERSISTENCE - Load saved data from localStorage
+// ============================================================
+function loadSavedData(){
+  try{
+    var saved = localStorage.getItem('officeTipsData');
+    if(saved){
+      var parsed = JSON.parse(saved);
+      if(parsed && parsed.TIPS_DATA && parsed.TIPS_DATA.length > 0){
+        TIPS_DATA = parsed.TIPS_DATA;
+        if(parsed.dailyUpd) dailyUpd = parsed.dailyUpd;
+        console.log('📦 Loaded', TIPS_DATA.length, 'videos from localStorage');
+      }
+    }
+  }catch(e){console.log('localStorage load error:', e)}
+}
+
+function saveToLocalStorage(){
+  try{
+    localStorage.setItem('officeTipsData', JSON.stringify({
+      TIPS_DATA: TIPS_DATA,
+      dailyUpd: dailyUpd,
+      savedAt: new Date().toISOString()
+    }));
+  }catch(e){console.log('localStorage save error:', e)}
+}
+
+// ============================================================
+// 🎯 INIT
+// ============================================================
+function init(){
+  loadSavedData();
+  renderCats();
+  renderLvls();
+  renderStats();
+  renderUpd();
+  renderShortcuts();
+  fltr();
+  setupScrl();
+}
+window.onload = init;
+
+// ============================================================
+// 📚 CATEGORIES
+// ============================================================
+function renderCats(){
+  var cats = [
+    {id:'all',name:'All Tips',ur:'تمام ٹپس',emoji:'🌟'},
+    {id:'word',name:'MS Word',ur:'ایم ایس ورڈ',emoji:'📝'},
+    {id:'excel',name:'MS Excel',ur:'ایم ایس ایکسل',emoji:'📊'},
+    {id:'powerpoint',name:'PowerPoint',ur:'پاورپوائنٹ',emoji:'📽️'},
+    {id:'frontpage',name:'FrontPage',ur:'فرنٹ پیج',emoji:'🌐'},
+    {id:'google',name:'Google',ur:'گوگل',emoji:'🔍'},
+    {id:'shorts',name:'Shorts',ur:'شارٹس',emoji:'⚡'},
+  ];
+  var el = document.getElementById('ct');
+  el.innerHTML = cats.map(function(c){
+    var cnt = c.id==='all'?TIPS_DATA.length:c.id==='shorts'?TIPS_DATA.filter(function(t){return t.type==='short'}).length:TIPS_DATA.filter(function(t){return t.cat===c.id}).length;
+    var on = activeCat===c.id?' on':'';
+    return '<button class="cb'+on+'" onclick="setCat(\''+c.id+'\')">'+c.emoji+' <span>'+(lang==='ur'?c.ur:c.name)+'</span><span class="ct2">'+cnt+'</span></button>';
+  }).join('');
+}
+
+function setCat(c){activeCat=c;visCnt=20;renderCats();fltr();document.getElementById('ts').scrollIntoView({behavior:'smooth'})}
+
+// ============================================================
+// 🎯 LEVELS
+// ============================================================
+function renderLvls(){
+  var lvls = [
+    {id:'all',name:'All Levels',ur:'تمام',emoji:'🎯'},
+    {id:'beginner',name:'Beginner',ur:'ابتدائی',emoji:'🌱'},
+    {id:'intermediate',name:'Intermediate',ur:'درمیانی',emoji:'🚀'},
+    {id:'advanced',name:'Expert',ur:'ماہر',emoji:'🔥'},
+  ];
+  var el = document.getElementById('lt'), cl='';
+  el.innerHTML = lvls.map(function(l){
+    var on = activeLvl===l.id?' on'+l.id:'';
+    return '<button class="lb'+on+'" onclick="setLvl(\''+l.id+'\')">'+l.emoji+' '+(lang==='ur'?l.ur:l.name)+'</button>';
+  }).join('');
+}
+
+function setLvl(l){activeLvl=l;visCnt=20;renderLvls();fltr()}
+
+// ============================================================
+// 📊 STATS
+// ============================================================
+function renderStats(){
+  var c = ['word','excel','powerpoint','frontpage','google'];
+  var s = c.map(function(c2){return{icon:catEmojis[c2],value:TIPS_DATA.filter(function(t){return t.cat===c2}).length,label:lang==='ur'?catNamesUr[c2]:catNames[c2]}});
+  s.push({icon:'⚡',value:TIPS_DATA.filter(function(t){return t.type==='short'}).length,label:lang==='ur'?'شارٹس':'Shorts'});
+  s.push({icon:'👁️',value:'25M+',label:'Total Views'});
+  document.getElementById('stg').innerHTML = s.map(function(x){return'<div class="sc"><div class="i">'+x.icon+'</div><div class="v">'+x.value+'</div><div class="l">'+x.label+'</div></div>'}).join('');
+}
+
+// ============================================================
+// 🔔 UPDATES
+// ============================================================
+function renderUpd(){
+  var el = document.getElementById('ul');
+  el.innerHTML = dailyUpd.map(function(u){
+    var c = catColors[u.cat]||'#22c55e', e = catEmojis[u.cat]||'📰';
+    return '<div class="ui" style="border-left-color:'+c+'"><span class="ci">'+e+'</span><div class="t">'+(lang==='ur'?u.text:u.textEn)+'<div class="d">'+new Date(u.date).toLocaleDateString()+'</div></div><span class="ar">→</span></div>';
+  }).join('');
+  document.getElementById('updSub').textContent = lang==='ur'?'تازہ ترین • روزانہ':'Daily Updates • تازہ ترین';
+  var tk = document.getElementById('tk');
+  var its = ['🔥 Excel VLOOKUP Tutorial','📝 Word Mail Merge','📊 Excel Dashboard','📽️ PowerPoint Morph','⚡ 100+ Shortcuts'];
+  tk.innerHTML = its.map(function(t){return'<span>'+t+'</span><span class="sp">•</span>'}).join('')+its.map(function(t){return'<span>'+t+'</span><span class="sp">•</span>'}).join('');
+}
+
+// ============================================================
+// ⌨️ SHORTCUTS
+// ============================================================
+function renderShortcuts(){
+  document.getElementById('scg').innerHTML = shortcutsData.map(function(s){
+    return '<div class="sch"><h3 style="color:'+s.clr+'">'+s.emoji+' '+s.title+'</h3><div class="schl">'+s.items.map(function(i){
+      return '<div class="schi"><kbd style="color:'+s.clr+'">'+i.key+'</kbd><span class="sd">'+i.desc+'</span></div>';
+    }).join('')+'</div></div>';
+  }).join('');
+}
+
+// ============================================================
+// 🔍 FILTER
+// ============================================================
+function fltr(){
+  var r = TIPS_DATA.slice();
+  if(activeCat!=='all'){if(activeCat==='shorts')r=r.filter(function(t){return t.type==='short'});else r=r.filter(function(t){return t.cat===activeCat})}
+  if(activeLvl!=='all')r=r.filter(function(t){return t.lvl===activeLvl});
+  if(typFltr!=='all')r=r.filter(function(t){return t.type===typFltr});
+  if(srchQ){var q=srchQ.toLowerCase();r=r.filter(function(t){return(t.title||'').toLowerCase().indexOf(q)>-1||(t.titleUr||'').indexOf(q)>-1||(t.desc||'').toLowerCase().indexOf(q)>-1||(t.descUr||'').indexOf(q)>-1||(t.tags||[]).some(function(tg){return tg.toLowerCase().indexOf(q)>-1})||(t.cat||'').toLowerCase().indexOf(q)>-1})}
+  var lo = {beginner:1,intermediate:2,advanced:3};
+  switch(srtBy){
+    case'newest':r.sort(function(a,b){return new Date(b.date)-new Date(a.date)});break;
+    case'oldest':r.sort(function(a,b){return new Date(a.date)-new Date(b.date)});break;
+    case'popular':r.sort(function(a,b){var n=function(x){return parseInt((x.views||'0').replace(/[^0-9]/g,'')||'0')};return n(b)-n(a)});break;
+    case'trending':r.sort(function(a,b){return((b.isTrending?1:0)-(a.isTrending?1:0))||((b.isNew?1:0)-(a.isNew?1:0))});break;
+    case'easy':r.sort(function(a,b){return lo[a.lvl]-lo[b.lvl]});break;
+    case'hard':r.sort(function(a,b){return lo[b.lvl]-lo[a.lvl]});break;
+  }
+  render(r);
+}
+
+function render(tips){
+  var grid = document.getElementById('tg'), emp = document.getElementById('emp'), lm = document.getElementById('ldMr');
+  var st = document.getElementById('secTitle'), ss = document.getElementById('secSub'), lb = document.getElementById('lvlBnr');
+  var emoji = catEmojis[activeCat]||'🌟', cn = lang==='ur'?(catNamesUr[activeCat]||'تمام'):(catNames[activeCat]||'All Tips');
+  var ln = activeLvl!=='all'?(lang==='ur'?lvlNamesUr[activeLvl]:lvlNames[activeLvl]):'';
+  st.textContent = emoji+' '+cn+(ln?' — '+ln:'');
+  ss.textContent = tips.length+' '+(lang==='ur'?'ویڈیوز':'videos')+(srchQ?' for "'+srchQ+'"':'');
+  if(activeLvl!=='all'){
+    var be = activeLvl==='beginner'?'🌱':activeLvl==='intermediate'?'🚀':'🔥';
+    var bn = lang==='ur'?lvlNamesUr[activeLvl]:lvlNames[activeLvl];
+    var bd = lang==='ur'?(activeLvl==='beginner'?'بنیادی — شروع کریں':activeLvl==='intermediate'?'درمیانی — مزید':'ماہرین کے لیے'):(activeLvl==='beginner'?'Basic — Start here':activeLvl==='intermediate'?'Level up':'For experts');
+    var cnt = TIPS_DATA.filter(function(t){return t.lvl===activeLvl}).length;
+    lb.innerHTML = '<div class="lbanner '+activeLvl+'"><span class="e">'+be+'</span><div><div class="n">'+bn+'</div><div class="d">'+bd+'</div></div><span class="cnt">'+cnt+' '+(lang==='ur'?'ویڈیوز':'Videos')+'</span></div>';
+    lb.style.display='block';
+  }else lb.style.display='none';
+  if(tips.length===0){grid.innerHTML='';emp.style.display='block';lm.innerHTML='';document.getElementById('empT').textContent=lang==='ur'?'کوئی ویڈیو نہیں':'No videos';document.getElementById('empD').textContent=lang==='ur'?'دوبارہ تلاش کریں':'Try again';return}
+  emp.style.display='none';
+  var sh = tips.slice(0,visCnt);
+  grid.innerHTML = sh.map(function(t,i){return card(t)}).join('');
+  if(tips.length>visCnt)lm.innerHTML='<button onclick="ldMore()">↓ '+(lang==='ur'?'مزید':'More')+' ('+(tips.length-visCnt)+')</button>';else lm.innerHTML='';
+}
+
+function card(t){
+  var l = t.lvl, lc = {beginner:'#22c55e',intermediate:'#eab308',advanced:'#f97316'};
+  var lbc = t.lvl==='beginner'?'b-l':t.lvl==='intermediate'?'b-l l2':'b-l l3';
+  var ln = lang==='ur'?lvlNamesUr[t.lvl]:lvlNames[t.lvl];
+  var title = lang==='ur'&&t.titleUr?t.titleUr:t.title;
+  var desc = lang==='ur'&&t.descUr?t.descUr:t.desc;
+  var cc = catColors[t.cat]||'#22c55e';
+  var cn2 = lang==='ur'?(catNamesUr[t.cat]||t.cat):(catNames[t.cat]||t.cat);
+  return '<div class="tc" onclick="openVid(\''+t.vid+'\',\''+t.type+'\')"><div class="tt"><img src="https://img.youtube.com/vi/'+t.vid+'/hqdefault.jpg" alt="" loading="lazy"><div class="ol"></div><div class="pb"><div class="c">▶</div></div><div class="bd"><span class="'+lbc+'">'+(t.lvl==='beginner'?'🌱':t.lvl==='intermediate'?'🚀':'🔥')+' '+(t.lvl==='beginner'?'L1':t.lvl==='intermediate'?'L2':'L3')+'</span>'+(t.type==='short'?'<span class="b-s">⚡</span>':'')+(t.isNew?'<span class="b-n">NEW</span>':'')+(t.isTrending?'<span class="b-t">🔥</span>':'')+'</div>'+(t.views?'<span class="vw">👁️ '+t.views+'</span>':'')+'<span class="cb2" style="color:'+cc+';border-color:'+cc+'30;background:'+cc+'15">'+cn2+(t.sub?' • '+t.sub:'')+'</span></div><div class="tb"><span class="ln '+l+'">'+(t.lvl==='beginner'?'🌱':t.lvl==='intermediate'?'🚀':'🔥')+' '+ln+'</span><h3>'+title+'</h3><div class="dc">'+desc+'</div><div class="tg2">'+(t.tags||[]).slice(0,3).map(function(g){return'<span>#'+g+'</span>'}).join('')+'</div><div class="dt">📅 '+new Date(t.date).toLocaleDateString()+'</div><div class="ta" onclick="event.stopPropagation()"><button class="b2 bw" onclick="openVid(\''+t.vid+'\',\''+t.type+'\')">▶ '+(lang==='ur'?'دیکھیں':'Watch')+'</button><button class="b2 bp" onclick="openSoc(\''+t.id+'\')">✏️</button><a href="https://www.youtube.com/watch?v='+t.vid+'" target="_blank" class="b2 bi">↗</a><button class="b2 bi" onclick="cpLink(\'https://www.youtube.com/watch?v='+t.vid+'\',event)">📋</button><div style="position:relative"><button class="b2 bi" onclick="shShare(event,\''+t.vid+'\',\''+title.replace(/'/g,"\\'")+'\')">📤</button></div><a href="https://www.youtube.com/watch?v='+t.vid+'" target="_blank" class="b2 bd2">⬇</a></div></div></div>';
+}
+
+// ============================================================
+// 🎬 VIDEO MODAL
+// ============================================================
+function openVid(vid,type){
+  var m = document.getElementById('vidMo'), c = document.getElementById('vidC');
+  var f = document.getElementById('vidIfr'), a = document.getElementById('vidActs');
+  var isSh = type==='short', eu = 'https://www.youtube.com/embed/'+vid+'?autoplay=1';
+  c.className = 'mv '+(isSh?'prt':'land');
+  f.src = eu;
+  a.innerHTML = '<a href="https://www.youtube.com/watch?v='+vid+'" target="_blank" class="yl">▶ '+(lang==='ur'?'یوٹیوب':'YouTube')+'</a><button class="cp" onclick="cpLink(\'https://www.youtube.com/watch?v='+vid+'\',event)">📋 '+(lang==='ur'?'لنک':'Copy')+'</button><button class="ps" onclick="closeVid();openSocById(\''+vid+'\')">✏️ '+(lang==='ur'?'پوسٹ':'Post')+'</button>';
+  m.classList.add('sh');document.body.style.overflow='hidden';
+}
+function closeVid(e){if(e&&e.target!==e.currentTarget)return;document.getElementById('vidMo').classList.remove('sh');document.getElementById('vidIfr').src='';document.body.style.overflow=''}
+function openSocById(v){var t=TIPS_DATA.find(function(x){return x.vid===v});if(t){curSocTip=t;showSoc()}}
+
+// ============================================================
+// 📱 SOCIAL MODAL
+// ============================================================
+function openSoc(id){var t=TIPS_DATA.find(function(x){return x.id===id});if(t){curSocTip=t;showSoc()}}
+function showSoc(){var t=curSocTip;if(!t)return;
+  var m=document.getElementById('socMo');m.classList.add('sh');document.body.style.overflow='hidden';
+  var title=lang==='ur'&&t.titleUr?t.titleUr:t.title;
+  document.getElementById('socL').innerHTML=
+    '<div class="fl"><label>📱 '+(lang==='ur'?'پلیٹ فارم':'Platform')+'</label><div class="pg" id="pg">'+
+    ['facebook','instagram','twitter','story'].map(function(p,i){return'<div class="po'+(i===0?' sl2':'')+'" data-p="'+p+'" onclick="selPlat(\''+p+'\',this)"><span class="e">'+{facebook:'📘',instagram:'📸',twitter:'🐦',story:'📱'}[p]+'</span>'+p+'</div>'}).join('')+'</div></div>'+
+    '<div class="fl"><label>✏️ '+(lang==='ur'?'برانڈ':'Brand')+'</label><input id="brnd" placeholder="'+(lang==='ur'?'آپ کا نام':'Your Name')+'" oninput="updSoc()"></div>'+
+    '<div class="fl"><label>🎨 '+(lang==='ur'?'رنگ':'Color')+'</label><div class="cg" id="cg">'+
+    ['#22c55e','#eab308','#10b981','#3b82f6','#8b5cf6','#ec4899','#f97316','#1e293b'].map(function(g,j){return'<div class="co2'+(j===0?' sl2':'')+'" style="background:'+g+'" onclick="selCol(this,\''+g+'\')"></div>'}).join('')+'</div></div>'+
+    '<div class="sa"><button class="wa" onclick="shSocMedia(\'whatsapp\')">💬 WhatsApp</button><button class="tg" onclick="shSocMedia(\'telegram\')">✈️ Telegram</button><button class="fb" onclick="shSocMedia(\'facebook\')">📘 FB</button><button class="tw" onclick="shSocMedia(\'twitter\')">🐦 X</button><button class="cp2" onclick="cpSocTxt()">📋 '+(lang==='ur'?'کاپی':'Copy')+'</button></div>';
+  updSoc();
+}
+
+function selPlat(p,el){document.querySelectorAll('.po').forEach(function(e){e.classList.remove('sl2')});el.classList.add('sl2');updSoc()}
+function selCol(el,c){document.querySelectorAll('.co2').forEach(function(e){e.classList.remove('sl2')});el.classList.add('sl2');updSoc()}
+function updSoc(){var t=curSocTip;if(!t)return;
+  var pe=document.querySelector('.po.sl2');var pl=pe?pe.dataset.p:'facebook';
+  var br=document.getElementById('brnd')?document.getElementById('brnd').value:'';
+  var ce=document.querySelector('.co2.sl2');var bg=ce?ce.style.background:'#22c55e';
+  var title=lang==='ur'&&t.titleUr?t.titleUr:t.title;
+  var ratios={facebook:'1.91/1',instagram:'1/1',twitter:'16/9',story:'9/16'};
+  var le={beginner:'🌱',intermediate:'🚀',advanced:'🔥'};
+  var ll={beginner:'L1',intermediate:'L2',advanced:'L3'};
+  document.getElementById('socP').innerHTML='<div><label style="font-size:11px;color:#94a3b8;margin-bottom:6px;display:block">👁️ '+(lang==='ur'?'پیش نظارہ':'Preview')+'</label><div class="pp" style="--r:'+(ratios[pl]||'1/1')+'"><div class="bg" style="background:linear-gradient(135deg,'+bg+','+bg+'dd)"></div><div class="ct">'+(br?'<div class="br"><span>'+br+'</span></div>':'<div class="br"></div>')+'<div class="ce"><div class="tp"><img src="https://img.youtube.com/vi/'+t.vid+'/maxresdefault.jpg"></div><div class="lt" style="background:'+bg+'">'+le[t.lvl]+' '+ll[t.lvl]+' '+(lang==='ur'?lvlNamesUr[t.lvl]:lvlNames[t.lvl])+'</div><div class="pt">'+title+'</div></div><div class="bt"><span class="ca">'+(lang==='ur'?catNamesUr[t.cat]:catNames[t.cat])+'</span><span class="ct2">🎬 '+(lang==='ur'?'ویڈیو':'Video')+'</span></div></div></div></div>';
+}
+
+function shSocMedia(p){var t=curSocTip;if(!t)return;
+  var title=lang==='ur'&&t.titleUr?t.titleUr:t.title;
+  var v='https://youtube.com/watch?v='+t.vid;
+  var txt=encodeURIComponent(title+'\n\n'+v);
+  var urls={whatsapp:'https://wa.me/?text='+txt,telegram:'https://t.me/share/url?url='+encodeURIComponent(v)+'&text='+encodeURIComponent(title),facebook:'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(v),twitter:'https://twitter.com/intent/tweet?text='+encodeURIComponent(title)+'&url='+encodeURIComponent(v)};
+  if(urls[p])window.open(urls[p],'_blank');
+}
+
+function cpSocTxt(){var t=curSocTip;if(!t)return;
+  var title=lang==='ur'&&t.titleUr?t.titleUr:t.title;
+  navigator.clipboard.writeText(title+'\n\n🎬 Watch: https://youtube.com/watch?v='+t.vid).then(function(){notif(lang==='ur'?'کاپی ہوگیا!':'Copied!','ok')});
+}
+
+function closeSoc(e){if(e&&e.target!==e.currentTarget)return;document.getElementById('socMo').classList.remove('sh');document.body.style.overflow=''}
+
+// ============================================================
+// 🔧 UTILITIES
+// ============================================================
+function ldMore(){visCnt+=20;fltr()}
+function setTyp(t){typFltr=t;visCnt=20;document.querySelectorAll('#typF .fb').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});fltr()}
+function tglSrt(){
+  var dd=document.getElementById('srtDd');dd.classList.toggle('sh');
+  if(dd.classList.contains('sh')){
+    var ss=[{id:'newest',icon:'🕐',en:'Newest',ur:'جدید'},{id:'oldest',icon:'📅',en:'Oldest',ur:'پرانا'},{id:'popular',icon:'🔥',en:'Popular',ur:'مقبول'},{id:'trending',icon:'📈',en:'Trending',ur:'ٹرینڈ'},{id:'easy',icon:'🌱',en:'Easy→Hard',ur:'آسان→مشکل'},{id:'hard',icon:'🔥',en:'Hard→Easy',ur:'مشکل→آسان'}];
+    dd.innerHTML=ss.map(function(s){return'<button class="so2'+(srtBy===s.id?' on':'')+'" onclick="setSrt(\''+s.id+'\')">'+s.icon+' '+(lang==='ur'?s.ur:s.en)+'</button>'}).join('');
+  }
+}
+function setSrt(s){srtBy=s;document.getElementById('srtDd').classList.remove('sh');var lb={newest:'Newest',oldest:'Oldest',popular:'Popular',trending:'Trending',easy:'Easy→Hard',hard:'Hard→Easy'};document.getElementById('srtLbl').textContent=lb[s]||s;fltr()}
+function setVw(v){vwMode=v;document.getElementById('tg').className='tg '+(v==='grid'?'gr':'');document.querySelectorAll('.vb').forEach(function(b){b.classList.toggle('on',b.textContent.trim()===(v==='grid'?'⊞':'☰'))})}
+function doSearch(v){srchQ=v;document.getElementById('clr').classList.toggle('sh',!!v);visCnt=20;fltr()}
+function clrSearch(){document.getElementById('srch').value='';srchQ='';document.getElementById('clr').classList.remove('sh');visCnt=20;fltr()}
+function rstFltrs(){activeCat='all';activeLvl='all';typFltr='all';srchQ='';srtBy='newest';visCnt=20;document.getElementById('srch').value='';document.getElementById('clr').classList.remove('sh');document.getElementById('srtLbl').textContent='Newest';document.querySelectorAll('#typF .fb').forEach(function(b){b.classList.toggle('on',b.dataset.t==='all')});renderCats();renderLvls();fltr()}
+function tglLang(){lang=lang==='en'?'ur':'en';document.getElementById('lngTxt').textContent=lang==='ur'?'English':'اردو';renderCats();renderLvls();renderStats();renderUpd();fltr()}
+function tglSocLang(){var t=curSocTip;if(!t)return;
+  var ln=document.getElementById('socLangTxt');var txt=ln.textContent;
+  if(txt==='اردو'){ln.textContent='English';lang='en'}else{ln.textContent='اردو';lang='ur'}
+  if(typeof showSoc==='function'&&curSocTip){showSoc()}
+}
+function cpLink(u,e){if(e)e.stopPropagation();navigator.clipboard.writeText(u).then(function(){notif('Copied!','ok')})}
+function notif(msg,ty){var n=document.getElementById('notif');n.textContent=msg;n.className='notif sh '+ty;setTimeout(function(){n.classList.remove('sh')},2000)}
+function shShare(e,vid,title){
+  e.stopPropagation();
+  var ex=document.querySelector('.sh-pop');if(ex)ex.remove();
+  var d=document.createElement('div');d.className='sh-pop';
+  d.style.cssText='position:absolute;bottom:100%;right:0;margin-bottom:6px;width:160px;background:#1e293b;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:4px;z-index:50;box-shadow:0 16px 48px rgba(0,0,0,.5)';
+  var v='https://youtube.com/watch?v='+vid;
+  var t=encodeURIComponent(title),u=encodeURIComponent(v);
+  d.innerHTML='<p style="font-size:9px;color:#64748b;padding:3px 8px;font-weight:500">'+(lang==='ur'?'شیئر':'Share')+':</p>'+
+    [['💬 WhatsApp','https://wa.me/?text='+t+'%20'+u],['✈️ Telegram','https://t.me/share/url?url='+u+'&text='+t],['🐦 X','https://twitter.com/intent/tweet?text='+t+'&url='+u],['📘 Facebook','https://www.facebook.com/sharer/sharer.php?u='+u]]
+    .map(function(x){return'<a href="'+x[1]+'" target="_blank" style="display:block;padding:4px 8px;border-radius:5px;color:#fff;font-size:10px;text-decoration:none;transition:.2s" onmouseover="this.style.background=\'rgba(255,255,255,.04)\'" onmouseout="this.style.background=\'transparent\'">'+x[0]+'</a>'}).join('');
+  e.currentTarget.parentElement.appendChild(d);
+  var ov=document.createElement('div');ov.id='shOv';ov.style.cssText='position:fixed;inset:0;z-index:49';
+  ov.onclick=function(){d.remove();ov.remove()};
+  document.body.appendChild(ov);
+}
+function setupScrl(){window.addEventListener('scroll',function(){var s=window.scrollY>20;document.getElementById('hdr').classList.toggle('scrolled',s);var st=document.getElementById('scrlT');if(window.scrollY>400)st.classList.add('sh');else st.classList.remove('sh')})}
+document.addEventListener('click',function(e){if(!e.target.closest('.so'))document.getElementById('srtDd').classList.remove('sh')});
+
+// ============================================================
+// ⚙️ ADMIN PANEL
+// ============================================================
+function openAdmin(){
+  var edt = document.getElementById('dataEdt');
+  edt.value = 'var TIPS_DATA = ' + JSON.stringify(TIPS_DATA, null, 2) + ';\n\nvar dailyUpd = ' + JSON.stringify(dailyUpd, null, 2) + ';';
+  document.getElementById('tmplSi').innerHTML = '📝 <strong>Template for new video:</strong><br><code>{id:"new1", title:"Video Title", titleUr:"اردو عنوان", desc:"Description", descUr:"اردو تفصیل", cat:"word", sub:"Category", vid:"YouTubeID", type:"video", lvl:"beginner", date:"2026-03-10", tags:["tag1","tag2"], views:"100K", isNew:1, isTrending:0, chnl:"Channel Name"}</code>';
+  document.getElementById('adminP').classList.add('sh');
+}
+
+function saveData(){
+  try{
+    var txt = document.getElementById('dataEdt').value;
+    // Extract TIPS_DATA
+    var m1 = txt.match(/var TIPS_DATA\s*=\s*(\[[\s\S]*?\])\s*;/);
+    var m2 = txt.match(/var dailyUpd\s*=\s*(\[[\s\S]*?\])\s*;/);
+    if(m1) TIPS_DATA = JSON.parse(m1[1]);
+    if(m2) dailyUpd = JSON.parse(m2[1]);
+    // 💾 Save to localStorage - survives page refresh and redeploy!
+    saveToLocalStorage();
+    closeAdmin();
+    renderCats();renderLvls();renderStats();renderUpd();fltr();
+    notif('✅ '+(TIPS_DATA.length)+' videos saved to localStorage! Permanent until cleared.','ok');
+  }catch(e){notif('❌ Error: '+e.message,'er')}
+}
+
+function addTemplate(){
+  var edt = document.getElementById('dataEdt');
+  var tmpl = '\n// NEW VIDEO - Edit this and save:\n{id:"new'+(Date.now())+'", title:"New Video Title", titleUr:"نیا ویڈیو عنوان", desc:"Description here", descUr:"اردو تفصیل", cat:"word", sub:"Category", vid:"YouTubeVideoID", type:"video", lvl:"beginner", date:"2026-03-10", tags:["tag1","tag2"], views:"0", isNew:1, isTrending:0, chnl:"Your Channel"}';
+  edt.value = edt.value + tmpl;
+  notif('➕ Template added at end! Edit and Save.','ok');
+}
+
+function exportData(){
+  var data = JSON.stringify({TIPS_DATA: TIPS_DATA, dailyUpd: dailyUpd, exportedAt: new Date().toISOString()}, null, 2);
+  var blob = new Blob([data], {type:'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'office-tips-data-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  notif('📤 Data exported as JSON file!','ok');
+}
+
+function importData(event){
+  try{
+    var file = event.target.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e){
+      var parsed = JSON.parse(e.target.result);
+      if(parsed.TIPS_DATA && parsed.TIPS_DATA.length > 0){
+        TIPS_DATA = parsed.TIPS_DATA;
+        if(parsed.dailyUpd) dailyUpd = parsed.dailyUpd;
+        saveToLocalStorage();
+        closeAdmin();
+        renderCats();renderLvls();renderStats();renderUpd();fltr();
+        notif('📥 Imported '+TIPS_DATA.length+' videos successfully!','ok');
+      }else{
+        notif('❌ Invalid file format','er');
+      }
+    };
+    reader.readAsText(file);
+  }catch(e){notif('❌ Import error: '+e.message,'er')}
+  event.target.value = '';
+}
+
+function clearStorage(){
+  if(confirm('🗑️ Clear all saved data from localStorage? This will restore original videos on next reload.')){
+    localStorage.removeItem('officeTipsData');
+    notif('🗑️ localStorage cleared! Reloading...','ok');
+    setTimeout(function(){location.reload()},1000);
+  }
+}
+
+function resetData(){
+  if(confirm('⚠️ Reset all data to default? This will remove all your changes.')){
+    localStorage.removeItem('officeTipsData');
+    closeAdmin();
+    location.reload();
+  }
+}
+
+function closeAdmin(){document.getElementById('adminP').classList.remove('sh')}
+
+console.log('✅ Office Tips Hub loaded -', TIPS_DATA.length, 'videos,', 'Click ⚙️ Admin to manage');
+</script>
+</body>
+</html>
